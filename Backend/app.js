@@ -1,0 +1,36 @@
+import express from "express";
+import { nanoid } from "nanoid";
+import dotenv from "dotenv";
+import connectDB from "../Backend/src/config/mongo.config.js";
+import short_url from "./src/routes/short_url.route.js";
+import { redirectFromShortUrl } from "./src/controllers/short_url.controller.js";
+import { errorHandler } from "./src/utils/errorHandler.js";
+
+dotenv.config("./.env");
+
+const app = express();
+
+// they both are used for parsing or taking data from the body of the request.
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+// app.get("/", (req, res) => {
+//     res.send("Hello, World!");
+// });
+
+// POST -> Create short URL
+app.use("/api/create", short_url);
+
+// GET -> redirection
+app.get("/:id", redirectFromShortUrl);
+
+// Error handling 
+app.use(errorHandler);
+
+
+app.listen(3000, () => {
+    connectDB();
+    console.log("Server is running on http://localhost:3000");
+});
+
+
