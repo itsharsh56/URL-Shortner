@@ -5,10 +5,13 @@ import connectDB from "../Backend/src/config/mongo.config.js";
 import short_url from "./src/routes/short_url.route.js";
 import { redirectFromShortUrl } from "./src/controllers/short_url.controller.js";
 import { errorHandler } from "./src/utils/errorHandler.js";
-
-dotenv.config("./.env");
+import cors from "cors";
 
 const app = express();
+
+app.use(cors());
+
+dotenv.config({ path: "./.env" });
 
 // they both are used for parsing or taking data from the body of the request.
 app.use(express.json());
