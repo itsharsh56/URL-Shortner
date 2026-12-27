@@ -6,7 +6,7 @@ export const createShortUrl = wrapAsync(async (req, res, next) => {
     // console.log(req.body);
     const { url } = req.body;
     const shortUrl = await createShortUrlWithoutUser(url);
-    res.send(process.env.APP_URL + "/" + shortUrl);
+    res.status(200).json({ shortUrl: process.env.APP_URL + "/" + shortUrl });
 });
 
 
