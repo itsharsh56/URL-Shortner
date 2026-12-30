@@ -9,6 +9,7 @@ import { errorHandler } from "./src/utils/errorHandler.js";
 import cors from "cors";
 import { attachUser } from "./src/utils/attachUser.js";
 import cookieParser from "cookie-parser"
+import "dotenv/config";
 
 const app = express();
 
@@ -46,9 +47,16 @@ app.get("/:id", redirectFromShortUrl);
 app.use(errorHandler);
 
 
-app.listen(3000, () => {
-    connectDB();
-    console.log("Server is running on http://localhost:3000");
-});
+const PORT = process.env.PORT || 3000
+
+const startServer = async () => {
+    await connectDB()
+
+    app.listen(PORT, () => {
+        console.log(`Server running on port ${PORT}`)
+    })
+}
+
+startServer()
 
 

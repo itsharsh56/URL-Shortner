@@ -3,6 +3,8 @@ import React, { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { getAllUserUrls } from '../api/user.api'
 
+const baseURL = import.meta.env.VITE_API_URL;
+
 const UserUrl = () => {
     const { data: urls, isLoading, isError, error } = useQuery({
         queryKey: ['userUrls'],
@@ -81,12 +83,12 @@ const UserUrl = () => {
                                 <td className="px-6 py-4">
                                     <div className="text-sm">
                                         <a
-                                            href={`http://localhost:3000/${url.short_url}`}
+                                            href={`${baseURL}/${url.short_url}`}
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className="text-blue-600 hover:text-blue-900 hover:underline"
                                         >
-                                            {`localhost:3000/${url.short_url}`}
+                                            {`${baseURL}/${url.short_url}`}
                                         </a>
                                     </div>
                                 </td>
@@ -99,7 +101,7 @@ const UserUrl = () => {
                                 </td>
                                 <td className="px-6 py-4 text-sm font-medium">
                                     <button
-                                        onClick={() => handleCopy(`http://localhost:3000/${url.short_url}`, url._id)}
+                                        onClick={() => handleCopy(`${baseURL}/${url.short_url}`, url._id)}
                                         className={`inline-flex items-center px-3 py-1.5 border border-transparent text-xs font-medium rounded-md shadow-sm ${copiedId === url._id
                                                 ? 'bg-green-600 text-white hover:bg-green-700'
                                                 : 'bg-blue-600 text-white hover:bg-blue-700'
