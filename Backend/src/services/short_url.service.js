@@ -1,6 +1,9 @@
 import { generateNanoId } from "../utils/helper.js";
-import urlSchema from "../models/short_url.model.js"
 import { getCustomShortUrl, saveShortUrl } from "../dao/short_url.js"
+import {
+    BadRequestError,
+    ConflictError
+} from "../utils/errorHandler.js";
 
 export const createShortUrlWithoutUser = async (url) => {
     const shortUrl = await generateNanoId(7);
