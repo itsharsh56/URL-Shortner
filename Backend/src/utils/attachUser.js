@@ -3,16 +3,17 @@ import { verifyToken } from "./helper.js"
 
 export const attachUser = async (req, res, next) => {
     const token = req.cookies.accessToken
-    if(!token) return next()
+    if (!token) return next()
 
+    let payload
     try {
-        const decoded = verifyToken(token)
-        const user = await findUserById(decoded)
-        if(!user) return next()
-        req.user = user
-        next()
-    } catch (error) {
-        console.log(error)
-        next()
+        payload = verifyToken(token)
+    } catch {
+        return next()
     }
+
+    const user = await findUserById(payload.id)
+    // Tokens issued before session versioning belong to version zero.
+    if (user && user.sessionVersion === (payload.version ?? 0)) req.user = user
+    next()
 }

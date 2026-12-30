@@ -7,12 +7,15 @@ import { Outlet } from '@tanstack/react-router'
 import Navbar from './components/NavBar'
 
 const RootLayout = () => {
-  return (
-    <>
-      <Navbar/>
-      <Outlet/>
-    </>
-  )
+    return (
+        <div className="min-h-screen">
+            <Navbar />
+
+            <div>
+                <Outlet />
+            </div>
+        </div>
+    )
 }
 
 export default RootLayout

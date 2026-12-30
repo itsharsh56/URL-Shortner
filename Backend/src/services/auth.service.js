@@ -16,6 +16,6 @@ export const loginUser = async (email, password) => {
 
     const isPasswordValid = await user.comparePassword(password)
     if(!isPasswordValid) throw new Error("Invalid email or password")
-    const token = signToken({id: user._id})
+    const token = signToken({id: user._id, version: user.sessionVersion})
     return {token,user}
 }

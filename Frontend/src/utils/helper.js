@@ -21,6 +21,7 @@ export const checkAuth = async ({ context }) => {
     }
 
     if (!data?.user) {
+        queryClient.clear()
         store.dispatch(logout())
 
         throw redirect({

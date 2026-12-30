@@ -16,11 +16,12 @@ const userSchema = new mongoose.Schema({
         required: true,
         select: false,
     },
+    sessionVersion: { type: Number, default: 0 },
     avatar: {
         type: String,
         required: false,
         default: "https://www.gravatar.com/avatar/00000000000000000000000000000000?d=mp",
-    },
+    },   
 });
 
 userSchema.methods.comparePassword = async function (password) {
@@ -31,6 +32,7 @@ userSchema.set('toJSON', {
     transform: function (doc, ret) {
         delete ret.password;
         delete ret.__v;
+        delete ret.sessionVersion;
         return ret;
     }
 });
