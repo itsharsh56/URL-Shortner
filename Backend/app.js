@@ -1,25 +1,37 @@
 import express from "express";
-import { nanoid } from "nanoid";
 import dotenv from "dotenv";
 import connectDB from "../Backend/src/config/mongo.config.js";
 import short_url from "./src/routes/short_url.route.js";
+import user_routes from "./src/routes/user.routes.js"
+import auth_routes from "./src/routes/auth.routes.js";
 import { redirectFromShortUrl } from "./src/controllers/short_url.controller.js";
 import { errorHandler } from "./src/utils/errorHandler.js";
 import cors from "cors";
+import { attachUser } from "./src/utils/attachUser.js";
+import cookieParser from "cookie-parser"
 
 const app = express();
 
 app.use(cors());
 
-dotenv.config({ path: "./.env" });
+dotenv.config("./.env");
 
 // they both are used for parsing or taking data from the body of the request.
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser())
 
 // app.get("/", (req, res) => {
 //     res.send("Hello, World!");
 // });
+
+app.use(attachUser);
+
+// user routes
+app.use("/api/user",user_routes)
+
+//auth routes
+app.use("/api/auth", auth_routes);
 
 // POST -> Create short URL
 app.use("/api/create", short_url);
