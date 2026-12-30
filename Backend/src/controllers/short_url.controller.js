@@ -1,34 +1,33 @@
-import {  createShortUrlWithoutUser, createShortUrlWithUser } from "../services/short_url.service.js";
+import { createShortUrlWithoutUser, createShortUrlWithUser } from "../services/short_url.service.js";
 import { getShortUrl } from "../dao/short_url.js";
 import wrapAsync from "../utils/tryCatchWrapper.js";
-import { BadRequestError } from "../utils/errors.js";
-import { NotFoundError } from "../utils/errorHandler.js";
+import { NotFoundError, BadRequestError } from "../utils/errorHandler.js";
 
-const { url } = req.body ?? {}
 
-if (typeof url !== "string" || !url.trim()) {
-    throw new BadRequestError("URL is required")
-}
+export const createShortUrl = wrapAsync(async (req, res) => {
+    const { url } = req.body ?? {}
 
-try {
-    const parsedUrl = new URL(url)
-
-    if (!["http:", "https:"].includes(parsedUrl.protocol)) {
-        throw new Error()
+    if (typeof url !== "string" || !url.trim()) {
+        throw new BadRequestError("URL is required")
     }
-} catch {
-    throw new BadRequestError("Please enter a valid HTTP or HTTPS URL")
-}
 
-export const createShortUrl = wrapAsync(async (req,res)=>{
+    try {
+        const parsedUrl = new URL(url)
+
+        if (!["http:", "https:"].includes(parsedUrl.protocol)) {
+            throw new Error()
+        }
+    } catch {
+        throw new BadRequestError("Please enter a valid HTTP or HTTPS URL")
+    }
     const data = req.body
     let shortUrl
-    if(req.user){
-        shortUrl = await createShortUrlWithUser(data.url,req.user._id,data.slug)
-    }else{  
+    if (req.user) {
+        shortUrl = await createShortUrlWithUser(data.url, req.user._id, data.slug)
+    } else {
         shortUrl = await createShortUrlWithoutUser(data.url)
     }
-    res.status(200).json({shortUrl : process.env.APP_URL + shortUrl})
+    res.status(200).json({ shortUrl: process.env.APP_URL + shortUrl })
 })
 
 
@@ -42,8 +41,8 @@ export const redirectFromShortUrl = wrapAsync(async (req, res, next) => {
     res.redirect(url.full_url);
 })
 
-export const createCustomShortUrl = wrapAsync(async (req,res)=>{
-    const {url,slug} = req.body
-    const shortUrl = await createShortUrlWithoutUser(url,customUrl)
-    res.status(200).json({shortUrl : process.env.APP_URL + shortUrl})
+export const createCustomShortUrl = wrapAsync(async (req, res) => {
+    const { url, slug } = req.body
+    const shortUrl = await createShortUrlWithoutUser(url, customUrl)
+    res.status(200).json({ shortUrl: process.env.APP_URL + shortUrl })
 })

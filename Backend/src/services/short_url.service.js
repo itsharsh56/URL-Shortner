@@ -11,9 +11,19 @@ export const createShortUrlWithoutUser = async (url) => {
 };
 
 export const createShortUrlWithUser = async (url,userId,slug=null) => {
+    if (slug && (
+    typeof slug !== "string" ||
+    !/^[a-zA-Z0-9_-]{3,50}$/.test(slug)
+)) {
+    throw new BadRequestError(
+        "Custom URL must contain 3-50 letters, numbers, hyphens or underscores"
+    )
+}
     const shortUrl = slug || generateNanoId(7)
     const exists = await getCustomShortUrl(slug)
-    if(exists) throw new Error("This custom url already exists")
+    if (exists) {
+    throw new ConflictError("This custom URL already exists")
+}
 
     await saveShortUrl(shortUrl,url,userId)
     return shortUrl
