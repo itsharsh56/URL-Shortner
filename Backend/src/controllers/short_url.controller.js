@@ -1,6 +1,24 @@
 import {  createShortUrlWithoutUser, createShortUrlWithUser } from "../services/short_url.service.js";
 import { getShortUrl } from "../dao/short_url.js";
 import wrapAsync from "../utils/tryCatchWrapper.js";
+import { BadRequestError } from "../utils/errors.js";
+import { NotFoundError } from "../utils/errorHandler.js";
+
+const { url } = req.body ?? {}
+
+if (typeof url !== "string" || !url.trim()) {
+    throw new BadRequestError("URL is required")
+}
+
+try {
+    const parsedUrl = new URL(url)
+
+    if (!["http:", "https:"].includes(parsedUrl.protocol)) {
+        throw new Error()
+    }
+} catch {
+    throw new BadRequestError("Please enter a valid HTTP or HTTPS URL")
+}
 
 export const createShortUrl = wrapAsync(async (req,res)=>{
     const data = req.body
@@ -19,7 +37,7 @@ export const redirectFromShortUrl = wrapAsync(async (req, res, next) => {
     const url = await getShortUrl(id);
     // console.log(url);
     if (!url) {
-        throw new Error("Short URL not found");
+        throw new NotFoundError("Short URL not found");
     }
     res.redirect(url.full_url);
 })
