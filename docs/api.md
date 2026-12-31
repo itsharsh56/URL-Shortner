@@ -77,8 +77,3 @@ For a new link opened once, expect `clicks` to be 1. History stores the code in 
 | 404 | Unknown short code |
 | 409 | Email already registered or a duplicate code detected during database insertion |
 | 500 | Unexpected server error. Inspect the backend terminal for details. |
-
-## Known limitations
-
-- The [short URL service](../Backend/src/services/short_url.service.js) references `BadRequestError` and `ConflictError` without importing them. Invalid and already-taken custom slugs can therefore produce 500 before saving. The separate database duplicate-key handler still maps a collision during insertion to 409.
-- The [registration service](../Backend/src/services/auth.service.js) normalizes email during signup but the login lookup uses the submitted string directly. Use a lowercase address with no surrounding spaces for the demo.
