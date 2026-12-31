@@ -134,11 +134,6 @@ The backend currently has no automated test suite configured; its `npm test` com
 - [Architecture and data model](docs/architecture.md)
 - [HTTP API reference and examples](docs/api.md)
 
-## Current limitations
-
-- There is no delete-link endpoint or pagination for the links history yet.
-- Link click counts reflect successful short-code lookups; repeat visits and link previews can count as clicks.
-- Invalid or already-used custom slugs may currently return an internal server error. See [known API limitations](docs/api.md#known-limitations).
 
 ## Contributing
 
